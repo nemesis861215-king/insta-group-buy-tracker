@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaTracker | 실시간 인스타그램 공동구매</title>
+    <meta name="description" content="인스타그램 인플루언서들의 공동구매 아이템을 실시간으로 트래킹하고 최저가를 확인하세요.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <nav id="main-nav">
+        <div class="container">
+            <div class="logo">
+                <i class="fab fa-instagram"></i>
+                <span>InstaTracker</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="인플루언서 또는 아이템 검색...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active" id="nav-feed">Live Feed</a>
+                <a href="#" id="nav-admin" style="display: none;">Admin Dashboard</a>
+                <button id="login-btn" class="btn-login">Login</button>
+                <div id="user-profile" style="display: none;" class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="avatar" id="user-avatar">
+                    <span id="user-name">User</span>
+                    <button id="logout-btn" class="btn-logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>실시간 <span class="gradient-text">공구</span> 트래킹</h1>
+                <p>인스타그램에서 진행 중인 가장 핫한 공동구매 아이템을 놓치지 마세요.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="count" id="active-deals-count">24</span>
+                        <span class="label">진행 중인 공구</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="count" id="saved-total">35%</span>
+                        <span class="label">평균 할인율</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Admin Dashboard Section (Hidden by default) -->
+        <section id="admin-section" class="admin-section" style="display: none;">
+            <div class="section-header">
+                <i class="fas fa-chart-line"></i>
+                <h2 class="section-title">Admin Dashboard - 회원 현황</h2>
+            </div>
+            <div class="admin-stats-grid">
+                <div class="stat-card">
+                    <h3>총 회원 수</h3>
+                    <p class="stat-value">1,284명</p>
+                    <span class="stat-change pos">+12% 이번 달</span>
+                </div>
+                <div class="stat-card">
+                    <h3>오늘 신규 가입</h3>
+                    <p class="stat-value">42명</p>
+                    <span class="stat-change pos">+5% 어제 대비</span>
+                </div>
+                <div class="stat-card">
+                    <h3>활성 유저 (24h)</h3>
+                    <p class="stat-value">856명</p>
+                    <span class="stat-change">67% 전체 비율</span>
+                </div>
+            </div>
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>사용자</th>
+                            <th>가입 플랫폼</th>
+                            <th>최근 접속</th>
+                            <th>상태</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-user-table-body">
+                        <!-- User rows will be injected -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div id="main-feed-content">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <span class="filter-label">Category</span>
+                    <div class="filter-chips" id="category-chips">
+                        <button class="chip active" data-category="all">전체</button>
+                        <button class="chip" data-category="beauty">뷰티</button>
+                        <button class="chip" data-category="fashion">패션</button>
+                        <button class="chip" data-category="food">식품</button>
+                        <button class="chip" data-category="living">리빙</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Status</span>
+                    <div class="filter-chips" id="status-chips">
+                        <button class="chip active" data-status="all">전체</button>
+                        <button class="chip" data-status="live">진행 중</button>
+                        <button class="chip" data-status="upcoming">공구 예정</button>
+                        <button class="chip" data-status="ended">공구 종료</button>
+                    </div>
+                </div>
+                <div class="sort-dropdown">
+                    <select id="sort-select">
+                        <option value="latest">최신순</option>
+                        <option value="ending-soon">마감 임박순</option>
+                        <option value="discount">할인율순</option>
+                    </select>
+                </div>
+            </div>
+
+        <!-- Instagram Section -->
+        <section class="insta-section">
+            <div class="section-header insta-header">
+                <i class="fab fa-instagram"></i>
+                <h2 class="section-title">Instagram 실시간 공구</h2>
+            </div>
+            <div id="insta-grid" class="item-grid">
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p>인스타그램 피드 분석 중...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- YouTube Section -->
+        <section class="youtube-section">
+            <div class="section-header youtube-header">
+                <i class="fab fa-youtube"></i>
+                <h2 class="section-title">YouTube 라이브 공구</h2>
+            </div>
+            <div id="youtube-grid" class="item-grid">
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p>유튜브 라이브 채널 분석 중...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>간편 로그인</h2>
+                <p>InstaTracker의 프리미엄 기능을 이용해 보세요.</p>
+            </div>
+            <div class="social-login-buttons">
+                <button class="social-btn kakao" id="login-kakao">
+                    <i class="fas fa-comment"></i> 카카오로 시작하기
+                </button>
+                <button class="social-btn naver" id="login-naver">
+                    <i class="fas fa-leaf"></i> 네이버로 시작하기
+                </button>
+                <button class="social-btn google" id="login-google">
+                    <i class="fab fa-google"></i> 구글로 시작하기
+                </button>
+                <div class="divider"><span>OR</span></div>
+                <button class="social-btn admin-test" id="login-admin">
+                    <i class="fas fa-user-shield"></i> 어드민 테스트 접속
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="main-footer">
+        <div class="container">
+            <p>&copy; 2026 InstaTracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
